@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #F6F1E9;
+    --ink-black: #111111;
+    --accent-coral: #E4472B;
+    --surface-sand: #E9DFD0;
+  }
+
+  html {
+    direction: rtl;
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    background-color: #F6F1E9;
+    color: #111111;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F6F1E9;
+    color: #111111;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Reem Kufi', 'Tajawal', sans-serif;
+}
+
+.font-body {
+  font-family: 'Tajawal', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ken Burns 12s breathing loop */
+@keyframes kenBurnsBreath {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsBreath 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Gentle floating up/down for 3D hero cards */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatGentleDelayed {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatGentle 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-delayed {
+  animation: floatGentleDelayed 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Cart breathing animation when active */
+@keyframes cartBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.animate-cart-breathe {
+  animation: cartBreathe 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Cart bounce on item arrival */
+@keyframes cartBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.32) rotate(-8deg); }
+  60% { transform: scale(0.92) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.animate-cart-bounce {
+  animation: cartBounce 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Marquee RTL slow scroll */
+@keyframes marqueeScrollRtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollRtl 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* Soft pulsing glow for 3D coral jewel buttons */
+@keyframes jewelGlowPulse {
+  0%, 100% {
+    box-shadow:
+      0 5px 0 #9D240F,
+      0 10px 22px -4px rgba(228, 71, 43, 0.42),
+      inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 #9D240F,
+      0 14px 30px -2px rgba(228, 71, 43, 0.65),
+      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+}
+
+.btn-jewel-3d {
+  position: relative;
+  background: linear-gradient(180deg, #F3644B 0%, #E4472B 55%, #C83318 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
+  box-shadow:
+    0 5px 0 #9D240F,
+    0 12px 24px -5px rgba(228, 71, 43, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  animation: jewelGlowPulse 3.2s ease-in-out infinite;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+  transform: translateY(0);
+}
+
+.btn-jewel-3d::before {
+  content: '';
+  position: absolute;
+  inset: 2px 6px auto 6px;
+  height: 42%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.btn-jewel-3d:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.btn-jewel-3d:active {
+  animation: none;
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #9D240F,
+    0 4px 10px -2px rgba(228, 71, 43, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+/* Secondary 3D tactile sand/ink jewel button */
+.btn-jewel-sand {
+  position: relative;
+  background: linear-gradient(180deg, #FBF8F3 0%, #E9DFD0 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: #111111;
+  box-shadow:
+    0 4px 0 #C7B9A3,
+    0 10px 18px -6px rgba(17, 17, 17, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-jewel-sand:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #C7B9A3,
+    0 3px 8px -3px rgba(17, 17, 17, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Heart burst keyframes */
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.42); }
+  70% { transform: scale(0.88); }
+  100% { transform: scale(1); }
+}
+
+@keyframes heartRing {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-heart-pop {
+  animation: heartPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-heart-ring {
+  animation: heartRing 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbars cleanly for horizontal editorial carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-cart-breathe,
+  .animate-marquee-rtl,
+  .btn-jewel-3d {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
